@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>A Little Surprise For You 💗</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@400;500;600&family=Short+Stack&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --pink: #ff6f9c;
+      --dark-pink: #e84d7b;
+      --soft-pink: #fff0f5;
+      --cream: #fffdf9;
+      --text: #69453d;
+      --shadow: rgba(180, 70, 100, 0.25);
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      overflow: hidden;
+
+      font-family: "Fredoka", sans-serif;
+      color: var(--text);
+
+      background:
+        radial-gradient(circle at 20% 20%, #ffffff55 0 3px, transparent 4px),
+        radial-gradient(circle at 80% 70%, #ffffff55 0 3px, transparent 4px),
+        linear-gradient(135deg, #ffdbe6, #ffc2d4);
+      background-size: 90px 90px, 120px 120px, cover;
+    }
+
+    /* Floating hearts */
+
+    .heart {
+      position: fixed;
+      bottom: -30px;
+      font-size: 22px;
+      opacity: 0;
+      pointer-events: none;
+      animation: floatUp linear infinite;
+      z-index: 0;
+    }
+
+    .heart:nth-child(1) {
+      left: 8%;
+      animation-duration: 8s;
+      animation-delay: 1s;
+    }
+
+    .heart:nth-child(2) {
+      left: 25%;
+      animation-duration: 10s;
+      animation-delay: 3s;
+    }
+
+    .heart:nth-child(3) {
+      left: 48%;
+      animation-duration: 7s;
+      animation-delay: 0s;
+    }
+
+    .heart:nth-child(4) {
+      left: 70%;
+      animation-duration: 9s;
+      animation-delay: 2s;
+    }
+
+    .heart:nth-child(5) {
+      left: 90%;
+      animation-duration: 11s;
+      animation-delay: 4s;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(0.7) rotate(0deg);
+        opacity: 0;
+      }
+
+      15% {
+        opacity: 0.7;
+      }
+
+      100% {
+        transform: translateY(-110vh) scale(1.4) rotate(25deg);
+        opacity: 0;
+      }
+    }
+
+    /* Main card */
+
+    .card {
+      position: relative;
+      z-index: 5;
+
+      width: min(92vw, 500px);
+      min-height: 600px;
+
+      padding: 35px 28px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      background: rgba(255, 253, 249, 0.96);
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      border-radius: 32px;
+
+      box-shadow:
+        0 30px 70px var(--shadow),
+        0 10px 20px rgba(0, 0, 0, 0.06);
+
+      backdrop-filter: blur(12px);
+
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      background: #ffd2df;
+      border-radius: 50%;
+      top: -100px;
+      right: -70px;
+      opacity: 0.5;
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      width: 130px;
+      height: 130px;
+      background: #ffe8ef;
+      border-radius: 50%;
+      bottom: -70px;
+      left: -50px;
+      opacity: 0.7;
+    }
+
+    /* Steps */
+
+    .step {
+      width: 100%;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 20px;
+
+      animation: stepIn 0.55s ease;
+    }
+
+    .step.active {
+      display: flex;
+    }
+
+    @keyframes stepIn {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.97);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Text */
+
+    .eyebrow {
+      font-size: 0.8rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #d8879f;
+      font-weight: 600;
+    }
+
+    .title {
+      font-family: "Caveat", cursive;
+      font-size: clamp(2.7rem, 9vw, 4rem);
+      line-height: 1;
+      color: #71483d;
+    }
+
+    .subtitle {
+      max-width: 370px;
+      font-size: 1rem;
+      line-height: 1.7;
+      color: #86665d;
+    }
+
+    /* Image */
+
+    .image-frame {
+      width: 240px;
+      height: 240px;
+      padding: 8px;
+
+      background: white;
+      border-radius: 25px;
+
+      box-shadow:
+        0 15px 35px rgba(200, 90, 120, 0.2);
+
+      transform: rotate(-2deg);
+      transition: 0.3s ease;
+    }
+
+    .image-frame:hover {
+      transform: rotate(0deg) scale(1.03);
+    }
+
+    .image-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 18px;
+      display: block;
+    }
+
+    /* Button */
+
+    .cute-btn {
+      border: none;
+      outline: none;
+
+      min-width: 170px;
+      padding: 14px 30px;
+
+      border-radius: 999px;
+
+      background: linear-gradient(
+        135deg,
+        #ff9fbc,
+        #ff648f
+      );
+
+      color: white;
+
+      font-family: "Fredoka", sans-serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+
+      cursor: pointer;
+
+      box-shadow:
+        0 7px 0 #d84d76,
+        0 12px 25px rgba(232, 77, 123, 0.25);
+
+      transition: 0.15s ease;
+    }
+
+    .cute-btn:hover {
+      transform: translateY(-3px);
+      box-shadow:
+        0 10px 0 #d84d76,
+        0 15px 30px rgba(232, 77, 123, 0.3);
+    }
+
+    .cute-btn:active {
+      transform: translateY(4px);
+      box-shadow:
+        0 3px 0 #d84d76,
+        0 8px 15px rgba(232, 77, 123, 0.2);
+    }
+
+    /* Letter */
+
+    .letter {
+      width: 100%;
+      padding: 24px;
+
+      background: linear-gradient(
+        135deg,
+        #fff6f8,
+        #fff0f4
+      );
+
+      border: 1px solid #ffd2df;
+      border-radius: 20px;
+
+      text-align: left;
+
+      font-family: "Short Stack", cursive;
+      font-size: 1rem;
+      line-height: 1.9;
+
+      box-shadow: inset 0 0 25px rgba(255, 150, 180, 0.08);
+    }
+
+    .letter::first-letter {
+      font-size: 2rem;
+      color: var(--pink);
+    }
+
+    /* Polaroid */
+
+    .polaroid {
+      background: white;
+      padding: 12px 12px 18px;
+
+      border-radius: 8px;
+
+      box-shadow:
+        0 18px 35px rgba(0, 0, 0, 0.15);
+
+      transform: rotate(-3deg);
+      transition: 0.4s ease;
+    }
+
+    .polaroid:hover {
+      transform: rotate(0deg) scale(1.03);
+    }
+
+    .polaroid img {
+      width: 245px;
+      height: 245px;
+      object-fit: cover;
+      border-radius: 4px;
+    }
+
+    .polaroid-caption {
+      margin-top: 12px;
+      font-family: "Caveat", cursive;
+      font-size: 1.5rem;
+      color: #e45b80;
+    }
+
+    /* Progress */
+
+    .progress {
+      position: absolute;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+
+      display: flex;
+      gap: 7px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #f4c8d4;
+      transition: 0.3s ease;
+    }
+
+    .dot.active {
+      width: 22px;
+      border-radius: 10px;
+      background: var(--pink);
+    }
+
+    /* Final */
+
+    .final-heart {
+      font-size: 65px;
+      animation: heartbeat 1.2s infinite;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% {
+        transform: scale(1);
+      }
+
+      25% {
+        transform: scale(1.15);
+      }
+
+      40% {
+        transform: scale(1);
+      }
+
+      60% {
+        transform: scale(1.12);
+      }
+    }
+
+    .final-message {
+      font-family: "Caveat", cursive;
+      font-size: 1.8rem;
+      color: #795047;
+      line-height: 1.4;
+    }
+
+    .signature {
+      font-family: "Caveat", cursive;
+      font-size: 1.5rem;
+      color: #e65c83;
+    }
+
+    /* Mobile */
+
+    @media (max-width: 520px) {
+      body {
+        padding: 14px;
+      }
+
+      .card {
+        min-height: 590px;
+        padding: 38px 20px 25px;
+        border-radius: 27px;
+      }
+
+      .image-frame {
+        width: 205px;
+        height: 205px;
+      }
+
+      .polaroid img {
+        width: 210px;
+        height: 210px;
+      }
+
+      .letter {
+        font-size: 0.92rem;
+        padding: 19px;
+      }
+
+      .title {
+        font-size: 2.8rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Floating hearts -->
+  <div class="heart">💗</div>
+  <div class="heart">💕</div>
+  <div class="heart">💖</div>
+  <div class="heart">💗</div>
+  <div class="heart">💕</div>
+
+  <main class="card">
+
+    <!-- Progress -->
+    <div class="progress">
+      <span class="dot active"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+    </div>
+
+    <!-- STEP 1 -->
+    <section class="step active">
+
+      <span class="eyebrow">A little surprise</span>
+
+      <h1 class="title">
+        I made something<br>
+        for you 🥺
+      </h1>
+
+      <div class="image-frame">
+        <img
+          src="https://images.unsplash.com/photo-1535268647677-300dbf3d78d1?auto=format&fit=crop&w=500&q=85"
+          alt="Cute surprise"
+        />
+      </div>
+
+      <p class="subtitle">
+        It's small... but I made it with a very big heart. 💗
+      </p>
+
+      <button class="cute-btn" onclick="nextStep()">
+        What is it? 👀
+      </button>
+
+    </section>
+
+
+    <!-- STEP 2 -->
+    <section class="step">
+
+      <span class="eyebrow">One little question</span>
+
+      <h1 class="title">
+        Do you wanna<br>
+        see it? 🥺
+      </h1>
+
+      <div class="image-frame">
+        <img
+          src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=500&q=85"
+          alt="Beautiful flowers"
+        />
+      </div>
+
+      <button class="cute-btn" onclick="nextStep()">
+        Yes! 💕
+      </button>
+
+    </section>
+
+
+    <!-- STEP 3 -->
+    <section class="step">
+
+      <span class="eyebrow">No going back now</span>
+
+      <h1 class="title">
+        Say Yesss! 🔫😂
+      </h1>
+
+      <div class="image-frame">
+        <img
+          src="https://images.unsplash.com/photo-1563241527-3004b7be0ffd?auto=format&fit=crop&w=500&q=85"
+          alt="Cute flowers"
+        />
+      </div>
+
+      <p class="subtitle">
+        Don't worry... this is a very cute kind of threat. 😂💕
+      </p>
+
+      <button class="cute-btn" onclick="nextStep()">
+        OK FINE! 💗
+      </button>
+
+    </section>
+
+
+    <!-- STEP 4 -->
+    <section class="step">
+
+      <span class="eyebrow">Something from my heart</span>
+
+      <h1 class="title">
+        My Love 💌
+      </h1>
+
+      <div class="letter">
+        I may not say it every single day,
+        but you mean more to me than you probably realize.
+
+        <br><br>
+
+        Thank you for being there, for making ordinary
+        moments feel special, and for simply being you.
+
+        <br><br>
+
+        If I could give you one thing in life,
+        I would give you the ability to see yourself
+        through my eyes...
+
+        <br><br>
+
+        Then you would finally understand
+        just how special you are to me. ❤️
+      </div>
+
+      <button class="cute-btn" onclick="nextStep()">
+        There's more... 💕
+      </button>
+
+    </section>
+
+
+    <!-- STEP 5 -->
+    <section class="step">
+
+      <span class="eyebrow">A little memory</span>
+
+      <div class="polaroid">
+
+        <img
+          src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=500&q=85"
+          alt="Romantic couple"
+        />
+
+        <div class="polaroid-caption">
+          Some moments feel like forever. ❤️
+        </div>
+
+      </div>
+
+      <p class="subtitle">
+        Maybe someday we'll have a picture of our own here. 🥺
+      </p>
+
+      <button class="cute-btn" onclick="nextStep()">
+        Next 💗
+      </button>
+
+    </section>
+
+
+    <!-- STEP 6 -->
+    <section class="step">
+
+      <span class="eyebrow">Just for you</span>
+
+      <h1 class="title">
+        Flowers for you 💐
+      </h1>
+
+      <div class="image-frame">
+        <img
+          src="https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=500&q=85"
+          alt="Beautiful flower bouquet"
+        />
+      </div>
+
+      <p class="subtitle">
+        Because you deserve beautiful things...
+        and somehow, even flowers aren't enough. 🌸
+      </p>
+
+      <button class="cute-btn" onclick="nextStep()">
+        One last thing ❤️
+      </button>
+
+    </section>
+
+
+    <!-- STEP 7 -->
+    <section class="step">
+
+      <div class="final-heart">
+        💖
+      </div>
+
+      <span class="eyebrow">
+        The most important part
+      </span>
+
+      <h1 class="title">
+        I Love You!
+      </h1>
+
+      <div class="image-frame">
+        <img
+          src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=500&q=85"
+          alt="Romantic couple"
+        />
+      </div>
+
+      <p class="final-message">
+        "In a world full of people,<br>
+        somehow my heart chose you."
+      </p>
+
+      <div class="signature">
+        — Always, with love 💕
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <script>
+
+    let currentStep = 0;
+
+    const steps = document.querySelectorAll(".step");
+    const dots = document.querySelectorAll(".dot");
+
+    function nextStep() {
+
+      if (currentStep >= steps.length - 1) {
+        return;
+      }
+
+      steps[currentStep].classList.remove("active");
+      dots[currentStep].classList.remove("active");
+
+      currentStep++;
+
+      steps[currentStep].classList.add("active");
+      dots[currentStep].classList.add("active");
+    }
+
+  </script>
+
+</body>
+</html>
